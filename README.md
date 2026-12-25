@@ -1,14 +1,22 @@
-
 <picture>
  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/Kusanagi8200/KuzRAG/blob/main/KuzRAG1.png">
  <source media="(prefers-color-scheme: light)" srcset="https://github.com/Kusanagi8200/KuzRAG/blob/main/KuzRAG1.png">
  <img alt="" src="">
 </picture> 
 
-## **Kotaemon Deployment Tutorial with Ollama and KuzAI (All-in-One)**
-## **Full Local Stack**
 
-### **1. Project Overview**
+---
+
+#### **`KOTAEMON DEPLOYMENT TUTORIAL WITH OLLAMA AND KUZAI (ALL-IN-ONE)`**
+
+---
+
+#### **`FULL LOCAL STACK`**
+
+
+---
+
+#### **`1. PROJECT OVERVIEW`**
 
 Kotaemon (github.com/Cinnamon/kotaemon) is a Gradio-based web interface that leverages a local Ollama language model (LLM) 
 that you can configure with KuzAI toolkit (github.com/Kusanagi8200/KuzAI).
@@ -21,7 +29,7 @@ This setup allows running a powerful, autonomous conversational RAG-AI locally w
 - **Kotaemon** --> Dockerized frontend interacting with Ollama’s API, providing a UI and file upload management.
 ______________________________________________________________________________________________________________________________ 
 
-### **2. Prerequisites**
+#### **`2. PREREQUISITES`**
 
 - Linux server with root or sudo access.
 - Docker & Docker Compose installed.
@@ -29,20 +37,29 @@ ________________________________________________________________________________
 - Clone or download the Kotaemon repository from GitHub.
 ______________________________________________________________________________________________________________________________ 
 
-### **3. Install Ollama & Prepare Your Model**
+#### **`3. INSTALL OLLAMA & PREPARE YOUR MODEL`**
 
-#### **a) Install Ollama**
+
+---
+
+#### **`A) INSTALL OLLAMA`**
 
 - Follow official instructions (https://ollama.com/docs).
 
 
-#### **b) Create a Custom Ollama Model Using KuzAI**
+
+---
+
+#### **`B) CREATE A CUSTOM OLLAMA MODEL USING KUZAI`**
   
 - KuzAI repo --> https://github.com/Kusanagi8200/KuzAI
 - Train or build your `kuzrag-full` Ollama model using KuzAI.
   
   
-#### **c) Run Ollama as a Local Server**
+
+---
+
+#### **`C) RUN OLLAMA AS A LOCAL SERVER`**
 
 ```
 sudo -u ollama env OLLAMA_HOST="0.0.0.0:11434" OLLAMA_MODELS=/usr/share/ollama/.ollama/models ollama serve &
@@ -65,7 +82,10 @@ Same as above, but runs in the foreground (no &).
 Useful for debugging or monitoring logs directly in the terminal.
 
 
-#### **Test the Ollama API**
+
+---
+
+#### **`TEST THE OLLAMA API`**
 
 curl http://10.12.248.187:11434/v1/models
 
@@ -75,9 +95,12 @@ You should receive a JSON list of available models including kuzrag-full.
 
 ______________________________________________________________________________________________________________________________ 
 
-### **4. Install Docker & Setup Kotaemon**
+#### **`4. INSTALL DOCKER & SETUP KOTAEMON`**
    
-#### **a) Install Docker and Docker Compose**
+
+---
+
+#### **`A) INSTALL DOCKER AND DOCKER COMPOSE`**
 
 ```
 apt update
@@ -85,13 +108,19 @@ apt install docker.io docker-compose -y
 systemctl enable --now docker
 ```
 
-#### **b) Create Project Structure**
+
+---
+
+#### **`B) CREATE PROJECT STRUCTURE`**
 
 ```
 mkdir -p kotaemon/uploads
 ```
 
-### **Final Project Structure**
+
+---
+
+#### **`FINAL PROJECT STRUCTURE`**
 
 kotaemon/ 
 
@@ -101,7 +130,10 @@ kotaemon/
 
 └── uploads/ 
 
-#### **c) Create Configuration Files**
+
+---
+
+#### **`C) CREATE CONFIGURATION FILES`**
 env.local
 ```
 MODEL=ollama
@@ -125,7 +157,10 @@ KH_LOG_REQUESTS=true
 USE_CUSTOMIZED_GRAPHRAG_SETTING=false
 ```
 
-#### **d) Create File Docker**
+
+---
+
+#### **`D) CREATE FILE DOCKER`**
 docker-compose.yml
 
 ```
@@ -144,7 +179,10 @@ services:
       - ./uploads:/app/uploads 
 ``` 
 
-#### **Or you can run a container itself**
+
+---
+
+#### **`OR YOU CAN RUN A CONTAINER ITSELF`**
 
 ```
 docker run --rm -it --name kuzrag \
@@ -181,7 +219,7 @@ docker run --rm -it --name kuzrag \
 
 ______________________________________________________________________________________________________________________________ 
 
-### **5. Launch Kotaemon** 
+#### **`5. LAUNCH KOTAEMON`**
 
 ``
 docker compose up -d
@@ -192,7 +230,7 @@ docker ps  # Verify container is running
 ``
 ______________________________________________________________________________________________________________________________ 
 
-### **6. Access and Use**
+#### **`6. ACCESS AND USE`**
 
     Open your browser at http --> //<server_ip> --> 7860 (e.g., http://10.12.248.187:7860).
 
@@ -202,7 +240,7 @@ ________________________________________________________________________________
     
 ______________________________________________________________________________________________________________________________ 
 
-### **7. You have to configure your models in Kotaemon for default use** 
+#### **`7. YOU HAVE TO CONFIGURE YOUR MODELS IN KOTAEMON FOR DEFAULT USE`**
 
 <picture>
  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/Kusanagi8200/KuzRAG/blob/main/KuzRAG-Add-Model.png">
@@ -218,7 +256,7 @@ ________________________________________________________________________________
 
 ______________________________________________________________________________________________________________________________ 
 
-### **8.Upload some file to Process** 
+#### **`8.UPLOAD SOME FILE TO PROCESS`**
 
 <picture>
  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/Kusanagi8200/KuzRAG/blob/main/KuzRAG-Upload-Files.png">
@@ -228,7 +266,7 @@ ________________________________________________________________________________
 
 ______________________________________________________________________________________________________________________________ 
 
-### **9. Process Files** 
+#### **`9. PROCESS FILES`**
 
 <picture>
  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/Kusanagi8200/KuzRAG/blob/main/KuzRAG-Process-File.png">
@@ -238,7 +276,7 @@ ________________________________________________________________________________
 
 ______________________________________________________________________________________________________________________________ 
 
-### **10. Mind Mapp** 
+#### **`10. MIND MAPP`**
 
 <picture>
  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/Kusanagi8200/KuzRAG/blob/main/KuzRAG-MindMap.png">
@@ -248,7 +286,7 @@ ________________________________________________________________________________
 
 ______________________________________________________________________________________________________________________________
 
-### **11. Notes**
+#### **`11. NOTES`**
 
     API_KEY=dummy disables API key enforcement, since Ollama local server doesn't require authentication.
 
