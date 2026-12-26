@@ -1,17 +1,16 @@
-<picture>
- <source media="(prefers-color-scheme: dark)" srcset="https://github.com/Kusanagi8200/KuzRAG/blob/main/KuzRAG1.png">
- <source media="(prefers-color-scheme: light)" srcset="https://github.com/Kusanagi8200/KuzRAG/blob/main/KuzRAG1.png">
- <img alt="" src="">
-</picture> 
-
-
----
-
 #### **`KOTAEMON DEPLOYMENT TUTORIAL WITH OLLAMA AND KUZAI (ALL-IN-ONE)`**
+
+[![GITHUB](https://img.shields.io/badge/GITHUB-555555?style=flat-square&logo=github&logoColor=white)](https://github.com/Kusanagi8200/KuzRAG)&#8202;![RAG](https://img.shields.io/badge/RAG-555555?style=flat-square)&#8202;![OLLAMA](https://img.shields.io/badge/OLLAMA-555555?style=flat-square)&#8202;![KOTAEMON](https://img.shields.io/badge/KOTAEMON-555555?style=flat-square)&#8202;![DOCKER](https://img.shields.io/badge/DOCKER-555555?style=flat-square)
 
 ---
 
 #### **`FULL LOCAL STACK`**
+
+<picture>
+ <source media="(prefers-color-scheme: dark)" srcset="https://github.com/Kusanagi8200/KuzRAG/blob/main/KuzRAG1.png">
+ <source media="(prefers-color-scheme: light)" srcset="https://github.com/Kusanagi8200/KuzRAG/blob/main/KuzRAG1.png">
+ <img alt="" src="">
+</picture>
 
 
 ---
@@ -27,6 +26,16 @@ This setup allows running a powerful, autonomous conversational RAG-AI locally w
 - **Ollama** --> Hosts and serves local LLM models via a REST API.
 - **KuzAI** --> Toolkit for training and creating Ollama-compatible models.
 - **Kotaemon** --> Dockerized frontend interacting with Ollama’s API, providing a UI and file upload management.
+
+---
+
+#### **`TABLE OF CONTENTS`**
+
+Select a section to expand or collapse its contents. All sections are closed by default.
+
+<details>
+<summary><strong><code>2. PREREQUISITES</code></strong></summary>
+
 ______________________________________________________________________________________________________________________________ 
 
 #### **`2. PREREQUISITES`**
@@ -35,6 +44,12 @@ ________________________________________________________________________________
 - Docker & Docker Compose installed.
 - Network access to the Ollama API server (e.g., `10.12.248.187`).
 - Clone or download the Kotaemon repository from GitHub.
+
+</details>
+
+<details>
+<summary><strong><code>3. INSTALL OLLAMA &amp; PREPARE YOUR MODEL</code></strong></summary>
+
 ______________________________________________________________________________________________________________________________ 
 
 #### **`3. INSTALL OLLAMA & PREPARE YOUR MODEL`**
@@ -92,6 +107,11 @@ curl http://10.12.248.187:11434/v1/models
 Sends an HTTP GET request to the Ollama API endpoint /v1/models at IP 10.12.248.187.
 Retrieves a list of available models currently stored on the Ollama server.
 You should receive a JSON list of available models including kuzrag-full. 
+
+</details>
+
+<details>
+<summary><strong><code>4. INSTALL DOCKER &amp; SETUP KOTAEMON</code></strong></summary>
 
 ______________________________________________________________________________________________________________________________ 
 
@@ -217,6 +237,11 @@ docker run --rm -it --name kuzrag \
 
 **ghcr.io/cinnamon/kotaemon --> main-ollama is the Docker image for Kotaemon (a web-based RAG interface configured for Ollama).**
 
+</details>
+
+<details>
+<summary><strong><code>5. LAUNCH KOTAEMON</code></strong></summary>
+
 ______________________________________________________________________________________________________________________________ 
 
 #### **`5. LAUNCH KOTAEMON`**
@@ -228,6 +253,12 @@ docker compose up -d
 ``
 docker ps  # Verify container is running
 ``
+
+</details>
+
+<details>
+<summary><strong><code>6. ACCESS AND USE</code></strong></summary>
+
 ______________________________________________________________________________________________________________________________ 
 
 #### **`6. ACCESS AND USE`**
@@ -238,6 +269,12 @@ ________________________________________________________________________________
 
     Upload files and interact with your local kuzrag-full Ollama model through the web UI. 
     
+
+</details>
+
+<details>
+<summary><strong><code>7. YOU HAVE TO CONFIGURE YOUR MODELS IN KOTAEMON FOR DEFAULT USE</code></strong></summary>
+
 ______________________________________________________________________________________________________________________________ 
 
 #### **`7. YOU HAVE TO CONFIGURE YOUR MODELS IN KOTAEMON FOR DEFAULT USE`**
@@ -254,6 +291,11 @@ ________________________________________________________________________________
  <img alt="" src="">
 </picture>
 
+</details>
+
+<details>
+<summary><strong><code>8.UPLOAD SOME FILE TO PROCESS</code></strong></summary>
+
 ______________________________________________________________________________________________________________________________ 
 
 #### **`8.UPLOAD SOME FILE TO PROCESS`**
@@ -263,6 +305,11 @@ ________________________________________________________________________________
  <source media="(prefers-color-scheme: light)" srcset="https://github.com/Kusanagi8200/KuzRAG/blob/main/KuzRAG-Upload-Files.png">
  <img alt="" src="">
 </picture> 
+
+</details>
+
+<details>
+<summary><strong><code>9. PROCESS FILES</code></strong></summary>
 
 ______________________________________________________________________________________________________________________________ 
 
@@ -274,6 +321,11 @@ ________________________________________________________________________________
  <img alt="" src="">
 </picture> 
 
+</details>
+
+<details>
+<summary><strong><code>10. MIND MAPP</code></strong></summary>
+
 ______________________________________________________________________________________________________________________________ 
 
 #### **`10. MIND MAPP`**
@@ -283,6 +335,11 @@ ________________________________________________________________________________
  <source media="(prefers-color-scheme: light)" srcset="https://github.com/Kusanagi8200/KuzRAG/blob/main/KuzRAG-MindMap.png">
  <img alt="" src="">
 </picture> 
+
+</details>
+
+<details>
+<summary><strong><code>11. NOTES</code></strong></summary>
 
 ______________________________________________________________________________________________________________________________
 
@@ -295,6 +352,8 @@ ________________________________________________________________________________
     All external cloud APIs (OpenAI, Azure, Google, Cohere) are disabled for a fully local setup.
 
 ______________________________________________________________________________________________________________________________
+
+</details>
 
 ---
 
